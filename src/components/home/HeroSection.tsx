@@ -91,19 +91,13 @@ export function HeroSection() {
 
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <Link
-                href="/collections/bestsellers"
+                href="/collections"
                 className="px-8 py-3.5 bg-zd-black text-zd-ivory text-xs uppercase tracking-[0.2em] font-semibold hover:bg-zd-gold hover:text-zd-black transition-all duration-300 rounded-xs shadow-md group inline-flex items-center space-x-2"
               >
                 <span>Explore Collections</span>
                 <span className="text-zd-gold group-hover:translate-x-1 transition-transform">→</span>
               </Link>
 
-              <Link
-                href="/collections/sarees"
-                className="px-6 py-3.5 bg-transparent border border-zd-border text-zd-black text-xs uppercase tracking-[0.2em] font-medium hover:border-zd-gold hover:text-zd-gold transition-colors rounded-xs"
-              >
-                The Saree Edit
-              </Link>
             </div>
           </div>
 

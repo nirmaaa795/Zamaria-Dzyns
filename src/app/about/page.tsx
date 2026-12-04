@@ -31,7 +31,7 @@ export default function AboutPage() {
               </p>
               <div className="pt-2">
                 <Link
-                  href="/shop"
+                  href="/collections"
                   className="inline-flex items-center gap-2 px-8 py-3.5 bg-zd-black text-zd-ivory text-xs uppercase tracking-widest font-semibold hover:bg-zd-gold hover:text-zd-black transition-colors rounded-xs shadow-md"
                 >
                   <span>Discover Our Collection</span>
@@ -137,16 +137,6 @@ export default function AboutPage() {
               <p className="text-xs sm:text-sm text-zd-muted leading-relaxed font-sans">
                 Working with seasoned master artisans across traditional embroidery looms and fine jewellery ateliers, our collections are produced in small, limited batches to ensure impeccable quality and ethical responsibility.
               </p>
-
-              <div className="pt-2">
-                <Link
-                  href="/collections/dresses"
-                  className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-semibold text-zd-black hover:text-zd-gold transition-colors"
-                >
-                  <span>Explore Occasionwear</span>
-                  <span className="text-zd-gold">→</span>
-                </Link>
-              </div>
             </div>
           </div>
         </div>
