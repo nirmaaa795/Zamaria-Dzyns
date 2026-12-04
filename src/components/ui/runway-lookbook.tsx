@@ -489,19 +489,6 @@ export default function RunwayLookbook({
                 />
               </div>
             ))}
-            <div className="rwl-foot">
-              <p className="rwl-look rwl-cap" aria-hidden="true">
-                <span>Look</span>
-                <span className="rwl-num">
-                  {number.split("").map((ch, i) => (
-                    <Digit key={number.length + "-" + i} ch={ch} reduced={reduced} />
-                  ))}
-                </span>
-              </p>
-              <button type="button" className="rwl-shop rwl-cap" onClick={() => onShopLook?.(index)}>
-                {ctaLabel}
-              </button>
-            </div>
           </div>
           {rail && cards.length > 0 && (
             <div ref={railRef} className="rwl-rail" aria-label={"Pieces in look " + number}>

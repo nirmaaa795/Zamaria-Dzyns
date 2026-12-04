@@ -31,9 +31,9 @@ export function BestsellersCarousel({ products }: BestsellersCarouselProps) {
   }));
 
   return (
-    <section className="bg-zd-ivory">
+    <section className="bg-zd-black">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-8 text-center space-y-2">
-        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-zd-black tracking-tight">
+        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-zd-ivory tracking-tight">
           Most Loved
         </h2>
         <p className="text-xs sm:text-sm text-zd-muted font-sans">
