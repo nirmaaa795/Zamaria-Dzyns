@@ -62,26 +62,6 @@ export function CartDrawer() {
                 </button>
               </div>
 
-              {/* Free Shipping Meter */}
-              <div className="p-3.5 bg-zd-cream/40 border-b border-zd-border text-xs">
-                {amountRemaining > 0 ? (
-                  <p className="text-zd-charcoal font-medium text-center">
-                    Add <span className="text-zd-gold font-bold">{formatPrice(amountRemaining)}</span> more to unlock <span className="underline">Free US Shipping</span>
-                  </p>
-                ) : (
-                  <p className="text-emerald-800 font-semibold text-center flex items-center justify-center gap-1.5">
-                    <CheckIcon className="w-4 h-4 text-emerald-700" />
-                    Congratulations! You&apos;ve unlocked Free US Shipping
-                  </p>
-                )}
-                <div className="w-full bg-zd-border h-1.5 rounded-full mt-2 overflow-hidden">
-                  <div
-                    className="bg-zd-gold h-full transition-all duration-500 rounded-full"
-                    style={{ width: `${freeShippingProgress}%` }}
-                  />
-                </div>
-              </div>
-
               {/* Cart Line Items */}
               <div className="flex-1 overflow-y-auto p-4 md:p-5 space-y-4">
                 {!cart || cart.lines.length === 0 ? (
