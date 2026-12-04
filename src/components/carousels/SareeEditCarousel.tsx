@@ -82,7 +82,7 @@ export function SareeEditCarousel() {
       </div>
 
       {/* Continuous Right-to-Left Marquee (pauses on hover) */}
-      <div className="overflow-hidden pb-6">
+      <div className="overflow-hidden py-4 pb-8">
         <div
           ref={trackRef}
           className="flex w-max items-stretch gap-4 sm:gap-0 animate-marquee hover:[animation-play-state:paused]"
@@ -91,7 +91,7 @@ export function SareeEditCarousel() {
             <div key={`${item.title}-${idx}`} className="flex shrink-0">
               <Link
                 href={item.href}
-                className="group w-[250px] sm:w-[290px] flex flex-col bg-zd-white p-4 sm:p-5 rounded-xs border border-zd-border hover:border-zd-gold transition-all duration-300 hover:shadow-xl"
+                className="group relative w-[250px] sm:w-[290px] flex flex-col bg-zd-white p-4 sm:p-5 rounded-xs border border-zd-border hover:border-zd-gold transform-gpu transition-all duration-300 ease-out hover:-translate-y-3 hover:scale-[1.04] hover:shadow-2xl hover:z-10"
               >
                 <div className="overflow-hidden rounded-xs bg-zd-cream/50">
                   <PlaceholderImage
