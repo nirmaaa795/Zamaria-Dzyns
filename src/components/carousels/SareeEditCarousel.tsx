@@ -90,7 +90,7 @@ export function SareeEditCarousel() {
           <div key={item.title} className="flex shrink-0 snap-start">
             <Link
               href={item.href}
-              className="group w-[250px] sm:w-[290px] flex flex-col justify-between bg-zd-white p-4 sm:p-5 rounded-xs border border-zd-border hover:border-zd-gold transition-all duration-300 hover:shadow-xl"
+              className="group w-[250px] sm:w-[290px] flex flex-col bg-zd-white p-4 sm:p-5 rounded-xs border border-zd-border hover:border-zd-gold transition-all duration-300 hover:shadow-xl"
             >
               <div className="overflow-hidden rounded-xs bg-zd-cream/50">
                 <PlaceholderImage

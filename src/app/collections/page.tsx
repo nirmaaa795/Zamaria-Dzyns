@@ -17,36 +17,36 @@ const collectionSections: CollectionSection[] = [
   {
     title: "Ethnic Wear",
     items: [
-      { id: "blouses", title: "Blouses", subtitle: "Ethnic Wear", imageUrl: "/images/placeholder.png", href: "/collections/ethnic-wear?sub=blouses" },
-      { id: "sharara", title: "Sharara", subtitle: "Ethnic Wear", imageUrl: "/images/placeholder.png", href: "/collections/ethnic-wear?sub=sharara" },
-      { id: "garara", title: "Garara", subtitle: "Ethnic Wear", imageUrl: "/images/placeholder.png", href: "/collections/ethnic-wear?sub=garara" },
-      { id: "lehenga", title: "Lehenga", subtitle: "Ethnic Wear", imageUrl: "/images/placeholder.png", href: "/collections/ethnic-wear?sub=lehenga" },
-      { id: "kurta", title: "Kurta", subtitle: "Ethnic Wear", imageUrl: "/images/placeholder.png", href: "/collections/ethnic-wear?sub=kurta" },
-      { id: "cord-set", title: "Cord Set", subtitle: "Ethnic Wear", imageUrl: "/images/placeholder.png", href: "/collections/ethnic-wear?sub=cord-set" },
-      { id: "salwar", title: "Salwar", subtitle: "Ethnic Wear", imageUrl: "/images/placeholder.png", href: "/collections/ethnic-wear?sub=salwar" },
+      { id: "blouses", title: "Blouses", subtitle: "", imageUrl: "/images/placeholder.png", href: "/collections/ethnic-wear?sub=blouses" },
+      { id: "sharara", title: "Sharara", subtitle: "", imageUrl: "/images/placeholder.png", href: "/collections/ethnic-wear?sub=sharara" },
+      { id: "garara", title: "Garara", subtitle: "", imageUrl: "/images/placeholder.png", href: "/collections/ethnic-wear?sub=garara" },
+      { id: "lehenga", title: "Lehenga", subtitle: "", imageUrl: "/images/placeholder.png", href: "/collections/ethnic-wear?sub=lehenga" },
+      { id: "kurta", title: "Kurta", subtitle: "", imageUrl: "/images/placeholder.png", href: "/collections/ethnic-wear?sub=kurta" },
+      { id: "cord-set", title: "Cord Set", subtitle: "", imageUrl: "/images/placeholder.png", href: "/collections/ethnic-wear?sub=cord-set" },
+      { id: "salwar", title: "Salwar", subtitle: "", imageUrl: "/images/placeholder.png", href: "/collections/ethnic-wear?sub=salwar" },
     ],
   },
   {
     title: "Gowns",
     items: [
-      { id: "gowns", title: "Gowns", subtitle: "Evening & Reception", imageUrl: "/images/placeholder.png", href: "/collections/gowns" },
+      { id: "gowns", title: "Gowns", subtitle: "", imageUrl: "/images/placeholder.png", href: "/collections/gowns" },
     ],
   },
   {
     title: "Sarees",
     items: [
-      { id: "kanchipuram", title: "Kanchipuram", subtitle: "Sarees", imageUrl: "/images/placeholder.png", href: "/collections/sarees?sub=kanchipuram" },
-      { id: "semi-kanchipuram", title: "Semi-Kanchipuram", subtitle: "Sarees", imageUrl: "/images/placeholder.png", href: "/collections/sarees?sub=semi-kanchipuram" },
-      { id: "party-wear", title: "Party Wear", subtitle: "Sarees", imageUrl: "/images/placeholder.png", href: "/collections/sarees?sub=party-wear" },
-      { id: "semi-party-wear", title: "Semi-Party Wear", subtitle: "Sarees", imageUrl: "/images/placeholder.png", href: "/collections/sarees?sub=semi-party-wear" },
-      { id: "kerala-saree", title: "Kerala Saree", subtitle: "Sarees", imageUrl: "/images/placeholder.png", href: "/collections/sarees?sub=kerala-saree" },
+      { id: "kanchipuram", title: "Kanchipuram", subtitle: "", imageUrl: "/images/placeholder.png", href: "/collections/sarees?sub=kanchipuram" },
+      { id: "semi-kanchipuram", title: "Semi-Kanchipuram", subtitle: "", imageUrl: "/images/placeholder.png", href: "/collections/sarees?sub=semi-kanchipuram" },
+      { id: "party-wear", title: "Party Wear", subtitle: "", imageUrl: "/images/placeholder.png", href: "/collections/sarees?sub=party-wear" },
+      { id: "semi-party-wear", title: "Semi-Party Wear", subtitle: "", imageUrl: "/images/placeholder.png", href: "/collections/sarees?sub=semi-party-wear" },
+      { id: "kerala-saree", title: "Kerala Saree", subtitle: "", imageUrl: "/images/placeholder.png", href: "/collections/sarees?sub=kerala-saree" },
     ],
   },
   {
     title: "Jewellery",
     items: [
-      { id: "imitation-jewellery", title: "Imitation Jewellery", subtitle: "Jewellery", imageUrl: "/images/placeholder.png", href: "/collections/jewellery?sub=imitation-jewellery" },
-      { id: "anti-tarnished-jewellery", title: "Anti-Tarnished Jewellery", subtitle: "Jewellery", imageUrl: "/images/placeholder.png", href: "/collections/jewellery?sub=anti-tarnished-jewellery" },
+      { id: "imitation-jewellery", title: "Imitation Jewellery", subtitle: "", imageUrl: "/images/placeholder.png", href: "/collections/jewellery?sub=imitation-jewellery" },
+      { id: "anti-tarnished-jewellery", title: "Anti-Tarnished Jewellery", subtitle: "", imageUrl: "/images/placeholder.png", href: "/collections/jewellery?sub=anti-tarnished-jewellery" },
     ],
   },
 ];
@@ -56,12 +56,6 @@ export default function CollectionsPage() {
     <main className="bg-zd-ivory min-h-screen py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         <div className="space-y-3">
-          <div className="flex items-center gap-3">
-            <span className="w-8 h-[1px] bg-zd-gold/60" />
-            <span className="text-[11px] uppercase tracking-[0.25em] text-zd-gold font-semibold">
-              Curated Departments
-            </span>
-          </div>
           <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-zd-black tracking-tight">
             Our Collections
           </h1>

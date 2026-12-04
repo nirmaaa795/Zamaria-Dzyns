@@ -12,6 +12,7 @@ import { CartDrawer } from "../cart/CartDrawer";
 const primaryNavLinks = [
   { name: "Home", href: "/" },
   { name: "About Us", href: "/about" },
+  { name: "Collections", href: "/collections" },
   { name: "Contact", href: "/contact" },
 ];
 
