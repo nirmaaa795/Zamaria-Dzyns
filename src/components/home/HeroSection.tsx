@@ -68,7 +68,7 @@ export function HeroSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
           {/* Left Column: Asymmetrical Editorial Typography */}
-          <div className="lg:col-span-6 space-y-6 z-10">
+          <div className="lg:col-span-6 space-y-6 z-10 order-2 lg:order-1">
 
             <h1
               ref={headlineRef}
@@ -84,7 +84,7 @@ export function HeroSection() {
 
             <p
               ref={textSubRef}
-              className="text-xs sm:text-sm md:text-base text-zd-charcoal/80 max-w-md font-sans leading-relaxed"
+              className="text-sm sm:text-base text-zd-charcoal/80 max-w-md font-sans leading-relaxed"
             >
               Discover styles that celebrate tradition, individuality, and every moment in between.
             </p>
@@ -108,7 +108,7 @@ export function HeroSection() {
           </div>
 
           {/* Right Column: Large Editorial Image Placeholder */}
-          <div className="lg:col-span-6 relative">
+          <div className="lg:col-span-6 relative order-1 lg:order-2">
             {/* Subtle decorative background frame */}
             <div className="absolute -top-4 -right-4 w-full h-full border border-zd-gold/40 rounded-xs hidden sm:block pointer-events-none" />
 

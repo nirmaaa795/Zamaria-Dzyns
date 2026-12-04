@@ -73,8 +73,8 @@ export function CinematicBannerSection() {
             className="w-full min-h-[320px] md:min-h-[460px] opacity-90"
           />
 
-          {/* Editorial Overlay Content */}
-          <div className="absolute inset-0 bg-gradient-to-t from-zd-black/90 via-zd-black/40 to-transparent flex items-end p-6 sm:p-10 md:p-16">
+          {/* Editorial Content: below image on mobile, overlay on desktop */}
+          <div className="relative md:absolute md:inset-0 md:bg-gradient-to-t md:from-zd-black/90 md:via-zd-black/40 md:to-transparent flex items-end pt-6 px-2 pb-2 sm:p-8 md:p-16">
             <div ref={textRef} className="max-w-2xl space-y-4">
 
               <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl text-zd-ivory leading-tight">
@@ -82,7 +82,7 @@ export function CinematicBannerSection() {
                 <span className="italic font-serif text-zd-gold">Styled for Today.</span>
               </h2>
 
-              <p className="text-xs sm:text-sm text-zd-ivory/80 leading-relaxed font-sans max-w-lg">
+              <p className="text-sm sm:text-base text-zd-ivory/80 leading-relaxed font-sans max-w-lg">
                 Where timeless craftsmanship meets contemporary expression.
               </p>
 

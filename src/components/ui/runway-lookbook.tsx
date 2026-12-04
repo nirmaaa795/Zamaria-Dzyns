@@ -216,11 +216,13 @@ const CSS =
   ".rwl-pic{position:relative;flex:1;min-height:0;overflow:hidden;margin:6px 16% 14px}" +
   ".rwl-pic>img{position:absolute;left:50%;max-width:none;width:auto;pointer-events:none;user-select:none}" +
   ".rwl-meta{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 10px}" +
-  ".rwl-pname{font-size:8px;font-weight:600;letter-spacing:.05em;line-height:1.5;color:#F8F4EC}" +
-  ".rwl-price{grid-column:1;font-size:9px;letter-spacing:.06em;color:rgba(248,244,236,0.72)}" +
-  ".rwl-plus{grid-row:1/3;grid-column:2;width:12px;height:12px;color:#B8955B}" +
+  ".rwl-pname{font-size:10px;font-weight:600;letter-spacing:.05em;line-height:1.5;color:#F8F4EC}" +
+  ".rwl-price{grid-column:1;font-size:11px;letter-spacing:.06em;color:rgba(248,244,236,0.72)}" +
+  ".rwl-plus{grid-row:1/3;grid-column:2;width:14px;height:14px;color:#B8955B}" +
   ".rwl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}" +
-  ".rwl-track[data-narrow] .rwl-tabs,.rwl-track[data-narrow] .rwl-rail,.rwl-track[data-narrow] .rwl-login,.rwl-track[data-narrow] .rwl-wish{display:none}" +
+  ".rwl-track[data-narrow] .rwl-body{flex-direction:column}" +
+  ".rwl-track[data-narrow] .rwl-rail{width:100%;max-width:none;min-width:0;height:210px;border-top:1px solid #2A2524}" +
+  ".rwl-track[data-narrow] .rwl-tabs,.rwl-track[data-narrow] .rwl-login,.rwl-track[data-narrow] .rwl-wish{display:none}" +
   ".rwl-track[data-narrow] .rwl-nav{justify-content:flex-start;gap:26px;padding:2px 20px 0;" +
   "mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 28px),transparent)}" +
   ".rwl-track[data-narrow] .rwl-head{grid-template-columns:1fr auto}" +
@@ -331,7 +333,7 @@ export default function RunwayLookbook({
       el.style.visibility = q.alpha < 0.01 || q.x > w * 1.6 ? "hidden" : "visible"
       el.style.zIndex = String(Math.round(400 - d * 40))
     }
-    const cardH = Math.max(150, railH * 0.47)
+    const cardH = narrow ? Math.max(180, railH - 8) : Math.max(150, railH * 0.47)
     const gap = 4
     const stops = railStops(counts, cardH, gap)
     const scroll = railScroll(p, stops.groups, stops.total)

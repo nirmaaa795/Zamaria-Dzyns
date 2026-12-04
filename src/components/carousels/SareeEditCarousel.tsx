@@ -84,7 +84,7 @@ export function SareeEditCarousel() {
       {/* Horizontal Carousel with Thin Gold Vertical Dividers */}
       <div
         ref={trackRef}
-        className="flex items-stretch overflow-x-auto no-scrollbar px-4 sm:px-8 lg:px-12 pb-6 snap-x snap-mandatory"
+        className="flex items-stretch overflow-x-auto no-scrollbar gap-4 sm:gap-0 px-4 sm:px-8 lg:px-12 pb-6 snap-x snap-mandatory"
       >
         {sareeTypes.map((item, idx) => (
           <div key={item.title} className="flex shrink-0 snap-start">
