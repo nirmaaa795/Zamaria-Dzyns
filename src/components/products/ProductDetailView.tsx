@@ -269,13 +269,13 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
               <div className="grid grid-cols-3 gap-2 pt-6 border-t border-zd-border text-center">
                 <div className="p-2.5 bg-zd-white rounded-xs border border-zd-border/60">
                   <TruckIcon className="w-5 h-5 text-zd-gold mx-auto mb-1" />
-                  <p className="text-[11px] font-semibold text-zd-black">Free Delivery</p>
-                  <p className="text-[10px] text-zd-muted">Orders over $150</p>
+                  <p className="text-[11px] font-semibold text-zd-black">Tracked Delivery</p>
+                  <p className="text-[10px] text-zd-muted">Insured US shipping</p>
                 </div>
                 <div className="p-2.5 bg-zd-white rounded-xs border border-zd-border/60">
                   <ReturnIcon className="w-5 h-5 text-zd-gold mx-auto mb-1" />
                   <p className="text-[11px] font-semibold text-zd-black">30-Day Returns</p>
-                  <p className="text-[10px] text-zd-muted">Hassle-free policy</p>
+                  <p className="text-[10px] text-zd-muted">Easy return policy</p>
                 </div>
                 <div className="p-2.5 bg-zd-white rounded-xs border border-zd-border/60">
                   <ShieldCheckIcon className="w-5 h-5 text-zd-gold mx-auto mb-1" />
@@ -331,7 +331,7 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
 
             {activeTab === "shipping" && (
               <p>
-                Complimentary standard US shipping on all orders over $150. Orders are dispatched with insured tracking within 1–2 business days.
+                Standard US shipping rates are calculated at checkout. Orders are dispatched with insured tracking within 1–2 business days.
               </p>
             )}
 

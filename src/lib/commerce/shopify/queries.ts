@@ -117,7 +117,7 @@ export const GET_PRODUCT_BY_HANDLE_QUERY = /* GraphQL */ `
 `;
 
 export const GET_COLLECTIONS_QUERY = /* GraphQL */ `
-  query GetCollections($first: Int = 20) {
+  query GetCollections($first: Int = 50) {
     collections(first: $first) {
       edges {
         node {

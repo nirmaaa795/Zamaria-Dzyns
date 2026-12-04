@@ -17,8 +17,6 @@ export function CartDrawer() {
     checkout,
     totalQuantity,
     subtotal,
-    freeShippingThreshold,
-    freeShippingProgress,
     isMockCheckoutModalOpen,
     closeMockCheckoutModal,
   } = useCart();
@@ -27,9 +25,6 @@ export function CartDrawer() {
   const [promoApplied, setPromoApplied] = useState(false);
 
   if (!isOpen && !isMockCheckoutModalOpen) return null;
-
-  const subtotalNumber = parseFloat(subtotal || "0");
-  const amountRemaining = Math.max(0, freeShippingThreshold - subtotalNumber);
 
   return (
     <>

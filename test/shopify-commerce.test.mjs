@@ -112,12 +112,10 @@ test("mapShopifyCart transforms GraphQL cart node correctly", () => {
   assert.equal(mockShopifyCartNode.lines.edges[0].node.merchandise.price.amount, "289.00");
 });
 
-test("Cart operations validate free shipping threshold accurately", () => {
-  const FREE_SHIPPING_THRESHOLD = 150;
-  const subtotalLow = 125.00;
-  const subtotalHigh = 179.00;
+test("Shopify checkout URL detection distinguishes mock vs live URLs", () => {
+  const mockUrl = "https://zamaria-dzyns.myshopify.com/cart/c/mock-123?preview_notice=mock_provider";
+  const liveUrl = "https://zamaria-dzyns.myshopify.com/cart/c/live-abc";
 
-  assert.equal(subtotalLow >= FREE_SHIPPING_THRESHOLD, false);
-  assert.equal(subtotalHigh >= FREE_SHIPPING_THRESHOLD, true);
-  assert.equal(FREE_SHIPPING_THRESHOLD - subtotalLow, 25.00);
+  assert.equal(mockUrl.includes("preview_notice=mock_provider"), true);
+  assert.equal(liveUrl.includes("preview_notice=mock_provider"), false);
 });

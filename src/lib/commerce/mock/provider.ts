@@ -45,9 +45,9 @@ export const mockCommerceProvider: CommerceProvider = {
         result = result.filter((p) => p.productType.toLowerCase() === "sarees");
       } else if (handle === "jewellery") {
         result = result.filter((p) => p.productType.toLowerCase() === "jewellery");
-      } else if (handle === "dresses") {
+      } else if (handle === "dresses" || handle === "gowns") {
         result = result.filter((p) => p.productType.toLowerCase() === "dresses");
-      } else if (handle === "clothing") {
+      } else if (handle === "clothing" || handle === "ethnic-wear") {
         result = result.filter((p) => p.productType.toLowerCase() === "clothing");
       } else if (handle === "bestsellers") {
         result = result.filter((p) => p.tags.includes("bestseller"));

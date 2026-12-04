@@ -50,6 +50,30 @@ export const mockCollections: Collection[] = [
     productCount: 10,
   },
   {
+    id: "gid://shopify/Collection/ethnic-wear",
+    handle: "ethnic-wear",
+    title: "Ethnic Wear",
+    description: "Blouses, Sharara, Garara, Lehenga, Kurta, Cord Set, and Salwar handcrafted for celebratory elegance.",
+    image: {
+      url: "",
+      altText: "Zamaria Dzyns Ethnic Wear Collection",
+      aspectRatio: "3/4",
+    },
+    productCount: 10,
+  },
+  {
+    id: "gid://shopify/Collection/gowns",
+    handle: "gowns",
+    title: "Gowns",
+    description: "Sculpted evening gowns and timeless reception silhouettes.",
+    image: {
+      url: "",
+      altText: "Zamaria Dzyns Gowns Collection",
+      aspectRatio: "3/4",
+    },
+    productCount: 8,
+  },
+  {
     id: "gid://shopify/Collection/bestsellers",
     handle: "bestsellers",
     title: "Most Loved Bestsellers",

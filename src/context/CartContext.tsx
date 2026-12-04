@@ -1,8 +1,30 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useReducer, useState } from "react";
-import { Cart, CartLine, CartLineInput } from "../lib/commerce/types";
-import { commerce } from "../lib/commerce";
+import { Cart, CartLineInput, CartLineUpdateInput } from "../lib/commerce/types";
+
+async function cartApi(payload: {
+  action: "create" | "add" | "update" | "remove";
+  cartId?: string;
+  lines?: CartLineInput[] | CartLineUpdateInput[];
+  lineIds?: string[];
+}): Promise<Cart> {
+  const res = await fetch("/api/cart", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || "Cart operation failed");
+  return data.cart;
+}
+
+async function fetchCartApi(cartId: string): Promise<Cart | null> {
+  const res = await fetch(`/api/cart?cartId=${encodeURIComponent(cartId)}`);
+  if (!res.ok) return null;
+  const data = await res.json();
+  return data.cart || null;
+}
 
 interface CartState {
   cart: Cart | null;
@@ -38,8 +60,6 @@ interface CartContextValue {
   isOpen: boolean;
   totalQuantity: number;
   subtotal: string;
-  freeShippingThreshold: number;
-  freeShippingProgress: number;
   openCart: () => void;
   closeCart: () => void;
   toggleCart: () => void;
@@ -54,7 +74,6 @@ interface CartContextValue {
 const CartContext = createContext<CartContextValue | undefined>(undefined);
 
 const CART_STORAGE_KEY = "zamaria_cart_id";
-const FREE_SHIPPING_THRESHOLD = 150;
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [state, dispatch] = useReducer(cartReducer, {
@@ -72,14 +91,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       try {
         const storedCartId = typeof window !== "undefined" ? localStorage.getItem(CART_STORAGE_KEY) : null;
         if (storedCartId) {
-          const existingCart = await commerce.getCart(storedCartId);
+          const existingCart = await fetchCartApi(storedCartId);
           if (existingCart) {
             dispatch({ type: "SET_CART", payload: existingCart });
             return;
           }
         }
         // If no existing cart found, create a new empty one
-        const newCart = await commerce.createCart();
+        const newCart = await cartApi({ action: "create" });
         if (typeof window !== "undefined") {
           localStorage.setItem(CART_STORAGE_KEY, newCart.id);
         }
@@ -87,7 +106,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       } catch (err) {
         // Fallback: create cart
         try {
-          const fallbackCart = await commerce.createCart();
+          const fallbackCart = await cartApi({ action: "create" });
           dispatch({ type: "SET_CART", payload: fallbackCart });
         } catch (innerErr) {
           console.error("Cart init error:", innerErr);
@@ -106,7 +125,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     try {
       let cartId = state.cart?.id;
       if (!cartId) {
-        const newCart = await commerce.createCart([{ merchandiseId, quantity }]);
+        const newCart = await cartApi({ action: "create", lines: [{ merchandiseId, quantity }] });
         if (typeof window !== "undefined") {
           localStorage.setItem(CART_STORAGE_KEY, newCart.id);
         }
@@ -115,7 +134,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         return;
       }
 
-      const updated = await commerce.addCartLines(cartId, [{ merchandiseId, quantity }]);
+      const updated = await cartApi({ action: "add", cartId, lines: [{ merchandiseId, quantity }] });
       dispatch({ type: "SET_CART", payload: updated });
       dispatch({ type: "SET_OPEN", payload: true });
     } catch (err) {
@@ -127,7 +146,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     if (!state.cart?.id) return;
     dispatch({ type: "SET_LOADING", payload: true });
     try {
-      const updated = await commerce.updateCartLines(state.cart.id, [{ id: lineId, quantity }]);
+      const updated = await cartApi({ action: "update", cartId: state.cart.id, lines: [{ id: lineId, quantity }] });
       dispatch({ type: "SET_CART", payload: updated });
     } catch (err) {
       dispatch({ type: "SET_ERROR", payload: err instanceof Error ? err.message : "Error updating quantity" });
@@ -138,7 +157,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     if (!state.cart?.id) return;
     dispatch({ type: "SET_LOADING", payload: true });
     try {
-      const updated = await commerce.removeCartLines(state.cart.id, [lineId]);
+      const updated = await cartApi({ action: "remove", cartId: state.cart.id, lineIds: [lineId] });
       dispatch({ type: "SET_CART", payload: updated });
     } catch (err) {
       dispatch({ type: "SET_ERROR", payload: err instanceof Error ? err.message : "Error removing item" });
@@ -148,7 +167,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const checkout = () => {
     if (!state.cart) return;
 
-    const isMock = process.env.COMMERCE_PROVIDER !== "shopify" || state.cart.checkoutUrl.includes("preview_notice=mock_provider");
+    const isMock = !state.cart.checkoutUrl || state.cart.checkoutUrl.includes("preview_notice=mock_provider");
 
     if (isMock) {
       setIsMockModalOpen(true);
@@ -159,9 +178,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const closeMockCheckoutModal = () => setIsMockModalOpen(false);
 
-  const subtotalNumber = parseFloat(state.cart?.cost?.subtotalAmount?.amount || "0");
-  const freeShippingProgress = Math.min(100, Math.round((subtotalNumber / FREE_SHIPPING_THRESHOLD) * 100));
-
   return (
     <CartContext.Provider
       value={{
@@ -170,8 +186,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         isOpen: state.isOpen,
         totalQuantity: state.cart?.totalQuantity || 0,
         subtotal: state.cart?.cost?.subtotalAmount?.amount || "0.00",
-        freeShippingThreshold: FREE_SHIPPING_THRESHOLD,
-        freeShippingProgress,
         openCart,
         closeCart,
         toggleCart,

@@ -11,7 +11,6 @@ import {
   MinusIcon,
   CheckIcon,
   ShieldCheckIcon,
-  TruckIcon,
 } from "../../components/icons";
 import { formatPrice } from "../../lib/utils/format";
 
@@ -23,15 +22,10 @@ export default function CartPage() {
     checkout,
     totalQuantity,
     subtotal,
-    freeShippingThreshold,
-    freeShippingProgress,
   } = useCart();
 
   const [promoCode, setPromoCode] = useState("");
   const [promoApplied, setPromoApplied] = useState(false);
-
-  const subtotalNumber = parseFloat(subtotal || "0");
-  const amountRemaining = Math.max(0, freeShippingThreshold - subtotalNumber);
 
   return (
     <div className="bg-zd-ivory min-h-screen py-12 md:py-16">
@@ -151,10 +145,8 @@ export default function CartPage() {
                   <span className="font-semibold">{formatPrice(subtotal)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Estimated US Shipping</span>
-                  <span className="text-emerald-800 font-medium">
-                    {subtotalNumber >= freeShippingThreshold ? "FREE" : "$15.00"}
-                  </span>
+                  <span>Estimated Shipping</span>
+                  <span className="text-zd-muted">Calculated at checkout</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Estimated Tax</span>

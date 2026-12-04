@@ -22,7 +22,7 @@ export default function ShippingPolicyPage() {
           <div className="space-y-4 pt-4 border-t border-zd-border">
             <h2 className="font-serif text-xl text-zd-black">1. Domestic US Shipping</h2>
             <p>
-              Zamaria Dzyns offers complimentary standard domestic shipping across all 50 US states on orders with a subtotal exceeding <strong>$150.00 USD</strong>. For domestic orders below $150.00, a flat standard shipping rate of $15.00 applies.
+              Zamaria Dzyns offers reliable domestic shipping across all 50 US states. Standard and expedited shipping rates are calculated at checkout based on your order and delivery destination.
             </p>
             <ul className="list-disc list-inside space-y-1 text-zd-muted">
               <li>Standard Delivery: 3–5 business days via USPS Priority or FedEx Ground.</li>

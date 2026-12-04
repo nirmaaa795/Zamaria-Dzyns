@@ -20,7 +20,7 @@ export default function ReturnsPolicyPage() {
           <p className="text-zd-muted text-[11px]">Last Updated: January 2026</p>
 
           <div className="space-y-4 pt-4 border-t border-zd-border">
-            <h2 className="font-serif text-xl text-zd-black">1. 30-Day Hassle-Free Returns</h2>
+            <h2 className="font-serif text-xl text-zd-black">1. 30-Day Returns &amp; Exchanges</h2>
             <p>
               We want you to feel extraordinary in every piece you select from Zamaria Dzyns. If your purchase does not meet your expectations, eligible items may be returned within <strong>30 days of delivery</strong> for a full refund to your original payment method or store credit.
             </p>

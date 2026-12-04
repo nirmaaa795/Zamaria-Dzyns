@@ -119,7 +119,7 @@ export const shopifyCommerceProvider: CommerceProvider = {
       };
     }>({
       query: GET_COLLECTIONS_QUERY,
-      variables: { first: 20 },
+      variables: { first: 50 },
       tags: ["collections"],
     });
 
@@ -127,8 +127,25 @@ export const shopifyCommerceProvider: CommerceProvider = {
   },
 
   async getCollectionByHandle(handle: string): Promise<Collection | null> {
-    const collections = await this.getCollections();
-    return collections.find((c) => c.handle === handle) || null;
+    const response = await shopifyFetch<{
+      collection: {
+        id: string;
+        handle: string;
+        title: string;
+        description: string;
+        image?: ShopifyImage | null;
+      } | null;
+    }>({
+      query: GET_COLLECTION_PRODUCTS_QUERY,
+      variables: { handle, first: 1 },
+      tags: [`collection-${handle}`],
+    });
+
+    if (!response.data?.collection) {
+      return null;
+    }
+
+    return mapShopifyCollection(response.data.collection);
   },
 
   async searchProducts(query: string, limit: number = 8): Promise<Product[]> {
