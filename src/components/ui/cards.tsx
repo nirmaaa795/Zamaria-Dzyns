@@ -34,8 +34,8 @@ const HoverRevealCards: React.FC<HoverRevealCardsProps> = ({
     >
       {items.map((item) => {
         const cardClasses = cn(
-          "relative h-80 sm:h-96 cursor-pointer overflow-hidden rounded-xl bg-cover bg-center shadow-lg transition-all duration-500 ease-in-out block",
-          "group-hover:scale-[0.97] group-hover:opacity-60 group-hover:blur-[2px]",
+          "relative h-64 sm:h-80 md:h-96 cursor-pointer overflow-hidden rounded-xl bg-cover bg-center shadow-lg transition-all duration-500 ease-in-out block",
+          "md:group-hover:scale-[0.97] md:group-hover:opacity-60 md:group-hover:blur-[2px]",
           "hover:!scale-105 hover:!opacity-100 hover:!blur-none focus-visible:!scale-105 focus-visible:!opacity-100 focus-visible:!blur-none",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zd-gold focus-visible:ring-offset-2",
           cardClassName

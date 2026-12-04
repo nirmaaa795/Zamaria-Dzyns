@@ -224,7 +224,8 @@ const CSS =
   ".rwl-track[data-narrow] .rwl-nav{justify-content:flex-start;gap:26px;padding:2px 20px 0;" +
   "mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 28px),transparent)}" +
   ".rwl-track[data-narrow] .rwl-head{grid-template-columns:1fr auto}" +
-  ".rwl-track[data-narrow] .rwl-copy{max-width:62%}"
+  ".rwl-track[data-narrow] .rwl-copy{max-width:78%}" +
+  ".rwl-track[data-narrow] .rwl-shop{font-size:10px;padding:6px 0 4px}"
 
 const icon = { fill: "none", stroke: "currentColor", strokeWidth: 1.3, strokeLinecap: "round" as const, strokeLinejoin: "round" as const }
 const Heart = (p: { className?: string }) => (
