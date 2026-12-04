@@ -45,31 +45,6 @@ export default function CartPage() {
           </h1>
         </div>
 
-        {/* Free Shipping Notification */}
-        <div className="max-w-2xl mx-auto p-4 bg-zd-white border border-zd-border rounded-xs shadow-xs text-xs space-y-2">
-          <div className="flex items-center justify-between font-medium">
-            <span className="flex items-center gap-1.5 text-zd-black">
-              <TruckIcon className="w-4 h-4 text-zd-gold" />
-              {amountRemaining > 0 ? (
-                <span>
-                  Add <strong className="text-zd-gold">{formatPrice(amountRemaining)}</strong> more for Free US Shipping
-                </span>
-              ) : (
-                <span className="text-emerald-800 font-semibold">
-                  You have unlocked Complimentary US Shipping!
-                </span>
-              )}
-            </span>
-            <span className="text-zd-muted">{freeShippingProgress}%</span>
-          </div>
-          <div className="w-full bg-zd-border h-1.5 rounded-full overflow-hidden">
-            <div
-              className="bg-zd-gold h-full transition-all duration-500 rounded-full"
-              style={{ width: `${freeShippingProgress}%` }}
-            />
-          </div>
-        </div>
-
         {!cart || cart.lines.length === 0 ? (
           <div className="bg-zd-white max-w-xl mx-auto p-12 text-center rounded-xs border border-zd-border shadow-xs space-y-4">
             <div className="w-16 h-16 mx-auto rounded-full bg-zd-cream flex items-center justify-center text-zd-gold">
