@@ -62,23 +62,6 @@ export function OccasionCarousel() {
               From everyday celebrations to unforgettable occasions.
             </p>
           </div>
-
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => scroll("left")}
-              className="p-3 rounded-full border border-zd-border bg-zd-white text-zd-charcoal hover:border-zd-gold hover:text-zd-gold transition-colors shadow-xs"
-              aria-label="Scroll left"
-            >
-              <ChevronLeftIcon className="w-4 h-4" />
-            </button>
-            <button
-              onClick={() => scroll("right")}
-              className="p-3 rounded-full border border-zd-border bg-zd-white text-zd-charcoal hover:border-zd-gold hover:text-zd-gold transition-colors shadow-xs"
-              aria-label="Scroll right"
-            >
-              <ChevronRightIcon className="w-4 h-4" />
-            </button>
-          </div>
         </div>
       </div>
 

@@ -51,33 +51,14 @@ export function SareeEditCarousel() {
   return (
     <section className="bg-zd-ivory py-16 md:py-24 border-b border-zd-border/70 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
-        {/* Right / Center Aligned Editorial Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="flex items-center gap-3 order-2 md:order-1">
-            <button
-              onClick={() => scroll("left")}
-              className="p-3 rounded-full border border-zd-border bg-zd-white text-zd-charcoal hover:border-zd-gold hover:text-zd-gold transition-colors shadow-xs"
-              aria-label="Scroll left"
-            >
-              <ChevronLeftIcon className="w-4 h-4" />
-            </button>
-            <button
-              onClick={() => scroll("right")}
-              className="p-3 rounded-full border border-zd-border bg-zd-white text-zd-charcoal hover:border-zd-gold hover:text-zd-gold transition-colors shadow-xs"
-              aria-label="Scroll right"
-            >
-              <ChevronRightIcon className="w-4 h-4" />
-            </button>
-          </div>
-
-          <div className="md:text-right space-y-2 order-1 md:order-2">
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-zd-black tracking-tight">
-              The Saree Edit
-            </h2>
-            <p className="text-xs sm:text-sm text-zd-muted font-sans">
-              Discover drapes that tell their own story.
-            </p>
-          </div>
+        {/* Center Aligned Editorial Header */}
+        <div className="text-center space-y-2 max-w-xl mx-auto">
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-zd-black tracking-tight">
+            The Saree Edit
+          </h2>
+          <p className="text-xs sm:text-sm text-zd-muted font-sans">
+            Discover drapes that tell their own story.
+          </p>
         </div>
       </div>
 
@@ -119,6 +100,24 @@ export function SareeEditCarousel() {
             </div>
           ))}
         </div>
+      </div>
+
+      {/* Bottom Navigation Chevrons */}
+      <div className="flex items-center justify-center gap-3 mt-2">
+        <button
+          onClick={() => scroll("left")}
+          className="p-3 rounded-full border border-zd-border bg-zd-white text-zd-charcoal hover:border-zd-gold hover:text-zd-gold transition-colors shadow-xs"
+          aria-label="Scroll left"
+        >
+          <ChevronLeftIcon className="w-4 h-4" />
+        </button>
+        <button
+          onClick={() => scroll("right")}
+          className="p-3 rounded-full border border-zd-border bg-zd-white text-zd-charcoal hover:border-zd-gold hover:text-zd-gold transition-colors shadow-xs"
+          aria-label="Scroll right"
+        >
+          <ChevronRightIcon className="w-4 h-4" />
+        </button>
       </div>
     </section>
   );
