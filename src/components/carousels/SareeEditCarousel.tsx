@@ -114,7 +114,7 @@ export function SareeEditCarousel() {
 
               {/* Thin Gold Vertical Divider between cards */}
               <div className="hidden sm:flex items-center px-4">
-                <div className="w-[1px] h-32 bg-zd-gold/30" />
+                <div className="w-[2px] h-32 bg-zd-gold/30" />
               </div>
             </div>
           ))}
