@@ -82,7 +82,7 @@ export function SareeEditCarousel() {
       </div>
 
       {/* Continuous Right-to-Left Marquee (pauses on hover) */}
-      <div className="overflow-hidden py-4 pb-8">
+      <div className="overflow-hidden pt-8 pb-10">
         <div
           ref={trackRef}
           className="flex w-max items-stretch gap-4 sm:gap-0 animate-marquee hover:[animation-play-state:paused]"
