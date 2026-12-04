@@ -81,44 +81,44 @@ export function SareeEditCarousel() {
         </div>
       </div>
 
-      {/* Horizontal Carousel with Thin Gold Vertical Dividers */}
-      <div
-        ref={trackRef}
-        className="flex items-stretch overflow-x-auto no-scrollbar gap-4 sm:gap-0 px-4 sm:px-8 lg:px-12 pb-6 snap-x snap-mandatory"
-      >
-        {sareeTypes.map((item, idx) => (
-          <div key={item.title} className="flex shrink-0 snap-start">
-            <Link
-              href={item.href}
-              className="group w-[250px] sm:w-[290px] flex flex-col bg-zd-white p-4 sm:p-5 rounded-xs border border-zd-border hover:border-zd-gold transition-all duration-300 hover:shadow-xl"
-            >
-              <div className="overflow-hidden rounded-xs bg-zd-cream/50">
-                <PlaceholderImage
-                  aspectRatio={item.aspect}
-                  category="Saree Craft"
-                  label={item.title}
-                  border={false}
-                />
-              </div>
+      {/* Continuous Right-to-Left Marquee (pauses on hover) */}
+      <div className="overflow-hidden pb-6">
+        <div
+          ref={trackRef}
+          className="flex w-max items-stretch gap-4 sm:gap-0 animate-marquee hover:[animation-play-state:paused]"
+        >
+          {[...sareeTypes, ...sareeTypes].map((item, idx) => (
+            <div key={`${item.title}-${idx}`} className="flex shrink-0">
+              <Link
+                href={item.href}
+                className="group w-[250px] sm:w-[290px] flex flex-col bg-zd-white p-4 sm:p-5 rounded-xs border border-zd-border hover:border-zd-gold transition-all duration-300 hover:shadow-xl"
+              >
+                <div className="overflow-hidden rounded-xs bg-zd-cream/50">
+                  <PlaceholderImage
+                    aspectRatio={item.aspect}
+                    category="Saree Craft"
+                    label={item.title}
+                    border={false}
+                  />
+                </div>
 
-              <div className="pt-4 border-t border-zd-border/60 mt-4 space-y-1">
-                <h3 className="font-serif text-xl sm:text-2xl text-zd-black group-hover:text-zd-gold transition-colors">
-                  {item.title}
-                </h3>
-                <p className="text-[11px] text-zd-muted uppercase tracking-wider font-sans leading-tight">
-                  {item.detail}
-                </p>
-              </div>
-            </Link>
+                <div className="pt-4 border-t border-zd-border/60 mt-4 space-y-1">
+                  <h3 className="font-serif text-xl sm:text-2xl text-zd-black group-hover:text-zd-gold transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-[11px] text-zd-muted uppercase tracking-wider font-sans leading-tight">
+                    {item.detail}
+                  </p>
+                </div>
+              </Link>
 
-            {/* Thin Gold Vertical Divider between cards */}
-            {idx < sareeTypes.length - 1 && (
+              {/* Thin Gold Vertical Divider between cards */}
               <div className="hidden sm:flex items-center px-4">
                 <div className="w-[1px] h-32 bg-zd-gold/30" />
               </div>
-            )}
-          </div>
-        ))}
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
