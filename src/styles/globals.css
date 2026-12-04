@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-ivory: #F8F4EC;
+    --color-cream: #F1E8DA;
+    --color-gold: #B8955B;
+    --color-gold-dark: #9A7A44;
+    --color-black: #111111;
+    --color-charcoal: #211D1C;
+    --color-background: #F8F4EC;
+    --color-foreground: #111111;
+    --color-muted-foreground: #7A736E;
+    --color-border: #E7DFD5;
+    --color-primary: #B8955B;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: auto; /* GSAP/Lenis handles smooth scroll */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-ivory text-black font-body;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+
+  /* Focus visible for accessibility */
+  :focus-visible {
+    outline: 2px solid #B8955B;
+    outline-offset: 2px;
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto px-4 sm:px-6 lg:px-8 max-w-[1440px];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-3 bg-black text-ivory text-sm tracking-widest uppercase font-body font-medium transition-all duration-300 hover:bg-gold hover:text-black;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-8 py-3 border border-black text-black text-sm tracking-widest uppercase font-body font-medium transition-all duration-300 hover:bg-black hover:text-ivory;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center px-8 py-3 bg-gold text-black text-sm tracking-widest uppercase font-body font-medium transition-all duration-300 hover:bg-gold-dark hover:text-ivory;
+  }
+
+  .gold-line {
+    @apply block w-12 h-px bg-gold;
+  }
+
+  .section-eyebrow {
+    @apply text-gold text-xs tracking-[0.3em] uppercase font-body font-medium;
+  }
+
+  .section-heading {
+    @apply font-heading text-4xl sm:text-5xl lg:text-6xl text-black leading-[1.05] font-light;
+  }
+
+  .section-subheading {
+    @apply font-body text-base text-charcoal/70 leading-relaxed;
+  }
+
+  /* Clip-path animation utilities */
+  .clip-reveal {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .clip-reveal-active {
+    clip-path: inset(0 0% 0 0);
+  }
+
+  /* Text split animation */
+  .line-wrapper {
+    overflow: hidden;
+    display: block;
+  }
+}
+
+@layer utilities {
+  .writing-mode-vertical {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
