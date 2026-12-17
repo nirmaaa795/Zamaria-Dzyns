@@ -59,7 +59,7 @@ export default function CollectionsPage() {
           <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-zd-black tracking-tight">
             Our Collections
           </h1>
-          <p className="text-sm sm:text-base text-zd-muted max-w-lg font-sans">
+          <p className="text-sm sm:text-base text-zd-muted font-sans">
             Explore our signature collections and sub-categories crafted for every style, celebration, and occasion.
           </p>
         </div>
