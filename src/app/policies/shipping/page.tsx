@@ -1,56 +1,74 @@
 import React from "react";
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { InfoPageLayout } from "../../../components/layout/InfoPageLayout";
 
 export const metadata: Metadata = {
   title: "Shipping & Delivery Policy",
-  description: "Shipping timelines, domestic US rates, and international delivery policies for Zamaria Dzyns.",
+  description:
+    "U.S. shipping coverage, processing & delivery, delays, cancellations, refunds, and missing packages at Zamaria Dzyns LLC.",
 };
 
 export default function ShippingPolicyPage() {
   return (
-    <div className="bg-zd-ivory min-h-screen py-12 md:py-20">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-zd-white p-8 md:p-12 rounded-xs border border-zd-border shadow-xs space-y-6 text-xs text-zd-charcoal leading-relaxed">
-          <span className="text-xs uppercase tracking-widest text-zd-gold font-semibold block">
-            Client Services
-          </span>
-          <h1 className="font-serif text-3xl sm:text-4xl text-zd-black">
-            Shipping & Delivery Policy
-          </h1>
-          <p className="text-zd-muted text-[11px]">Last Updated: January 2026</p>
+    <InfoPageLayout
+      eyebrow="Policies & Legal"
+      title="Shipping & Delivery Policy"
+      subtitle="U.S. orders only • Zamaria Dzyns LLC, 4899 Hwy 6, Unit 108D, Missouri City, TX 77459"
+    >
+      <section className="space-y-2">
+        <h2 className="font-serif text-xl text-zd-black">Where we ship</h2>
+        <p className="text-xs sm:text-sm text-zd-charcoal">
+          We ship to eligible addresses within the United States. We do not offer international shipping. Enter your delivery address at checkout to see available services and costs.
+        </p>
+      </section>
 
-          <div className="space-y-4 pt-4 border-t border-zd-border">
-            <h2 className="font-serif text-xl text-zd-black">1. Domestic US Shipping</h2>
-            <p>
-              Zamaria Dzyns offers reliable domestic shipping across all 50 US states. Standard and expedited shipping rates are calculated at checkout based on your order and delivery destination.
-            </p>
-            <ul className="list-disc list-inside space-y-1 text-zd-muted">
-              <li>Standard Delivery: 3–5 business days via USPS Priority or FedEx Ground.</li>
-              <li>Expedited Air: 2 business days (rates calculated dynamically at checkout).</li>
-              <li>Next-Day Overnight: Available for ready-to-ship jewellery and cocktail attire.</li>
-            </ul>
+      <section className="space-y-2">
+        <h2 className="font-serif text-xl text-zd-black">Processing and delivery</h2>
+        <p className="text-xs sm:text-sm text-zd-charcoal">
+          Any different shipping timing for a particular item appears before you place your order. Shipping time is the time until we hand your order to the carrier, and delivery time includes transit after shipment. Carrier disruptions, severe weather and holidays can affect arrival. Tracking details will be provided once available.
+        </p>
+      </section>
 
-            <h2 className="font-serif text-xl text-zd-black pt-4">2. International Shipping</h2>
-            <p>
-              We deliver worldwide to over 20 countries via DHL Express. International delivery takes approximately 4–7 business days depending on customs clearance. Import duties, local taxes, and clearance fees are calculated at checkout where supported or assessed by local border authorities.
-            </p>
+      <section className="space-y-2">
+        <h2 className="font-serif text-xl text-zd-black">If shipment is delayed</h2>
+        <p className="text-xs sm:text-sm text-zd-charcoal">
+          If we cannot ship on time, we will contact you with a revised shipping date if available and explain your options. We will ask whether you agree to wait or prefer to cancel for a full refund of the unshipped portion. If we do not receive the consent we need in time, we will cancel that portion and issue a prompt refund.
+        </p>
+      </section>
 
-            <h2 className="font-serif text-xl text-zd-black pt-4">3. Bespoke & Made-to-Order Ensembles</h2>
-            <p>
-              Artisanal bridal lehengas, custom-tailored occasionwear, and special order jewellery require an atelier production timeline of approximately 4 to 6 weeks. Once ready, bespoke orders are dispatched via insured priority courier requiring signature upon delivery.
-            </p>
+      <section className="space-y-2">
+        <h2 className="font-serif text-xl text-zd-black">If you want to cancel</h2>
+        <p className="text-xs sm:text-sm text-zd-charcoal">
+          Reach out via{" "}
+          <Link href="/contact" className="text-zd-gold underline hover:text-zd-black">
+            Contact Us
+          </Link>{" "}
+          as soon as possible with your order number. We may be unable to stop an order once processing, packing or shipping begins. We will tell you whether we could cancel it. This does not change any cancellation right you have under applicable law.
+        </p>
+      </section>
 
-            <h2 className="font-serif text-xl text-zd-black pt-4">4. Order Tracking</h2>
-            <p>
-              Upon dispatch from our fulfillment facility, you will receive an automated email confirmation containing tracking credentials and real-time transit updates.
-            </p>
+      <section className="space-y-2">
+        <h2 className="font-serif text-xl text-zd-black">Refunds for cancellations</h2>
+        <p className="text-xs sm:text-sm text-zd-charcoal">
+          We refund amounts collected for canceled items, including related taxes and applicable shipping charges, to the original payment method where possible. If we cancel the entire unshipped order, we refund the full amount paid. We issue refunds within applicable legal deadlines. Your payment provider&apos;s posting time may vary.
+        </p>
+      </section>
 
-            <div className="p-4 bg-zd-cream/40 border border-zd-border rounded-xs text-[11px] text-zd-muted">
-              <strong>Support Note:</strong> For specific inquiries regarding delivery timelines or address modifications, please reach out to our concierge team at <span className="text-zd-gold">concierge@zamariadzyns.com</span>.
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+      <section className="space-y-2">
+        <h2 className="font-serif text-xl text-zd-black">Lost packages and delivery problems</h2>
+        <p className="text-xs sm:text-sm text-zd-charcoal">
+          Reach out via{" "}
+          <Link href="/contact" className="text-zd-gold underline hover:text-zd-black">
+            Contact Us
+          </Link>{" "}
+          if your order has not arrived or tracking shows delivery but you cannot find the package. We will investigate with the carrier and follow up with you. For missing contents, damage or incorrect goods, see our{" "}
+          <Link href="/policies/returns" className="text-zd-gold underline hover:text-zd-black">
+            Return, Exchange &amp; Refund Policy
+          </Link>
+          .
+        </p>
+      </section>
+    </InfoPageLayout>
   );
 }

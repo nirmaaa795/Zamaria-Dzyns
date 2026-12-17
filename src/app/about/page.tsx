@@ -6,9 +6,9 @@ import { DiamondIcon, MannequinIcon, LotusIcon } from "../../components/icons";
 import { ZamariaPattern } from "../../components/icons/ZamariaPattern";
 
 export const metadata: Metadata = {
-  title: "A Story Woven in Elegance — About Us",
+  title: "Our Story — About Zamaria",
   description:
-    "Discover the philosophy, journey, and artisanal heritage of Zamaria Dzyns — where elegance meets modern wearable luxury.",
+    "At Zamaria Dzyns, we bring Indian clothing and jewelry together in Missouri City, Texas — sarees, lehengas, kurtis, gowns, and jewelry.",
 };
 
 export default function AboutPage() {
@@ -20,22 +20,38 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
               <span className="text-xs uppercase tracking-widest text-zd-gold font-semibold">
-                About Zamaria Dzyns
+                About Zamaria
               </span>
               <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-zd-black leading-tight">
-                A Story Woven <br />
-                <span className="italic font-serif text-zd-gold">in Elegance</span>
+                Our Story
               </h1>
-              <p className="text-sm sm:text-base text-zd-charcoal leading-relaxed font-sans max-w-lg">
-                Zamaria Dzyns is a celebration of timeless women&apos;s fashion — thoughtfully chosen dresses, regal occasionwear, and fine jewellery crafted to make you feel confident, graceful, and truly yourself.
-              </p>
-              <div className="pt-2">
+              <div className="space-y-3 text-sm sm:text-base text-zd-charcoal leading-relaxed font-sans max-w-lg">
+                <p>
+                  Sometimes choosing an outfit starts with a date on the calendar. Sometimes it starts with a pair of earrings you already own.
+                </p>
+                <p>
+                  At Zamaria Dzyns, we bring Indian clothing and jewelry together in Missouri City, Texas. We want you to be able to pick up a saree, see how the border catches the light and find a pair of bangles that feels right with it, all in one visit.
+                </p>
+                <p>
+                  Our collection makes room for everyday favorites and special occasions, from a kurti you&apos;ll reach for often to a lehenga for a family wedding. We look for pieces that feel special while keeping affordability in mind.
+                </p>
+                <p>
+                  Shopping from home? Check the product page for fabric details, fit notes and what comes with each set. Use the size chart for that style to choose your size.
+                </p>
+              </div>
+              <div className="pt-2 flex flex-wrap items-center gap-4">
                 <Link
                   href="/collections"
                   className="inline-flex items-center gap-2 px-8 py-3.5 bg-zd-black text-zd-ivory text-xs uppercase tracking-widest font-semibold hover:bg-zd-gold hover:text-zd-black transition-colors rounded-xs shadow-md"
                 >
-                  <span>Discover Our Collection</span>
+                  <span>Explore the collection</span>
                   <span className="text-zd-gold">→</span>
+                </Link>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center px-6 py-3.5 border border-zd-border text-zd-black text-xs uppercase tracking-widest font-medium hover:border-zd-gold hover:text-zd-gold transition-colors rounded-xs"
+                >
+                  Contact Us
                 </Link>
               </div>
             </div>

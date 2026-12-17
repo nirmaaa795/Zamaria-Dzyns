@@ -1,47 +1,73 @@
 import React from "react";
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { InfoPageLayout } from "../../../components/layout/InfoPageLayout";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "Privacy policy, data collection, and customer information handling at Zamaria Dzyns.",
+  description:
+    "How Zamaria Dzyns LLC collects, uses, and shares personal information across our website, checkout, and Missouri City, Texas store.",
 };
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="bg-zd-ivory min-h-screen py-12 md:py-20">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-zd-white p-8 md:p-12 rounded-xs border border-zd-border shadow-xs space-y-6 text-xs text-zd-charcoal leading-relaxed">
-          <span className="text-xs uppercase tracking-widest text-zd-gold font-semibold block">
-            Legal & Governance
-          </span>
-          <h1 className="font-serif text-3xl sm:text-4xl text-zd-black">
-            Privacy Policy
-          </h1>
-          <p className="text-zd-muted text-[11px]">Last Updated: January 2026</p>
+    <InfoPageLayout
+      eyebrow="Policies & Legal"
+      title="Privacy Policy"
+      subtitle="Zamaria Dzyns LLC is responsible for the information described here. This notice covers our website, checkout, store transactions and customer service. Write to 4899 Hwy 6, Unit 108D, Missouri City, TX 77459 or reach out via Contact Us."
+    >
+      <section className="space-y-4">
+        <h2 className="font-serif text-2xl text-zd-black">What we collect, why and who receives it</h2>
 
-          <div className="space-y-4 pt-4 border-t border-zd-border">
-            <h2 className="font-serif text-xl text-zd-black">1. Information We Collect</h2>
-            <p>
-              When you browse our boutique, create a shopping account, subscribe to our newsletter, or execute an order via Shopify-hosted checkout, we collect essential operational details including your name, email address, shipping destination, billing address, and contact telephone number.
-            </p>
-
-            <h2 className="font-serif text-xl text-zd-black pt-4">2. Payment Processing Security</h2>
-            <p>
-              Zamaria Dzyns utilizes Shopify&apos;s Level 1 PCI-DSS certified payment gateway infrastructure. We do not store or process complete credit card numbers directly on our servers. All financial transactions are transmitted using 256-bit SSL encryption.
-            </p>
-
-            <h2 className="font-serif text-xl text-zd-black pt-4">3. Use of Information</h2>
-            <p>
-              Your data is utilized solely for processing orders, delivering package notifications, providing concierge assistance, and delivering optional newsletter updates if opted in. We never sell, lease, or trade your personal information to third-party data brokers.
-            </p>
-
-            <h2 className="font-serif text-xl text-zd-black pt-4">4. Your Rights (CCPA & International)</h2>
-            <p>
-              Residents of California and other jurisdictions hold the right to request access to personal data, request deletion, or opt out of promotional communications at any time by contacting privacy@zamariadzyns.com.
-            </p>
-          </div>
+        <div className="space-y-2 text-xs sm:text-sm text-zd-charcoal">
+          <h3 className="font-semibold text-zd-black">Contact and account details</h3>
+          <p>
+            You give us your name, email, billing and delivery addresses, phone number if provided and account information. We use these to manage accounts, fulfill orders, send updates and answer questions. Shopify and our delivery partners receive the details needed for these tasks.
+          </p>
         </div>
-      </div>
-    </div>
+
+        <div className="space-y-2 text-xs sm:text-sm text-zd-charcoal">
+          <h3 className="font-semibold text-zd-black">Orders and payments</h3>
+          <p>
+            We collect products, sizes, prices, discounts, purchase history, exchanges and credit balances. Payment providers process payment credentials. Recipients include Shopify and our accounting and payment providers for billing, fraud prevention, refunds, tax and recordkeeping.
+          </p>
+        </div>
+
+        <div className="space-y-2 text-xs sm:text-sm text-zd-charcoal">
+          <h3 className="font-semibold text-zd-black">Support and evidence</h3>
+          <p>
+            We collect messages, order details and any photos or unboxing videos you provide. We require an unboxing video for wrong or damaged deliveries. Authorized support staff handle evidence, and we share necessary details with carriers or payment providers to resolve disputes. Please avoid sensitive information. We do not use evidence for advertising.
+          </p>
+        </div>
+
+        <div className="space-y-2 text-xs sm:text-sm text-zd-charcoal">
+          <h3 className="font-semibold text-zd-black">Device and activity</h3>
+          <p>
+            Our site receives IP addresses, browser and device information, cookie identifiers, viewed pages and cart activity for security and checkout. Visit{" "}
+            <Link href="/privacy-choices" className="text-zd-gold underline hover:text-zd-black">
+              Privacy Choices
+            </Link>{" "}
+            for additional privacy controls.
+          </p>
+        </div>
+
+        <div className="space-y-2 text-xs sm:text-sm text-zd-charcoal">
+          <h3 className="font-semibold text-zd-black">Marketing</h3>
+          <p>
+            If you subscribe, you can unsubscribe in any promotional email. We may still send order and service messages.
+          </p>
+        </div>
+      </section>
+
+      <section className="space-y-3 pt-4 border-t border-zd-border text-xs sm:text-sm text-zd-charcoal">
+        <h2 className="font-serif text-2xl text-zd-black">Other disclosures and retention</h2>
+        <p>
+          We may disclose necessary records to meet legal obligations, protect rights or respond to lawful requests. Please refer to Shopify&apos;s Consumer Privacy Policy for Shopify&apos;s own platform practices.
+        </p>
+        <p>
+          We keep transaction records for tax, accounting and dispute periods, account details while needed to maintain your account, and support files until claims and related disputes close. We keep a limited opt-out record to honor your choice. Legal holds can extend these periods.
+        </p>
+      </section>
+    </InfoPageLayout>
   );
 }

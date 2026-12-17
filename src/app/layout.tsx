@@ -3,8 +3,11 @@ import { Cormorant_Garamond, Inter } from 'next/font/google';
 import '@/styles/globals.css';
 import { CartProvider } from '@/context/CartContext';
 import { WishlistProvider } from '@/context/WishlistContext';
+import { ConsentProvider } from '@/context/ConsentContext';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { CookieConsentBanner } from '@/components/layout/CookieConsentBanner';
+import { CookiePreferencesModal } from '@/components/layout/CookiePreferencesModal';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -43,13 +46,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
       <body className="min-h-screen flex flex-col font-sans bg-zd-ivory text-zd-charcoal antialiased">
-        <CartProvider>
-          <WishlistProvider>
-            <Header />
-            <main id="main-content" className="flex-1">{children}</main>
-            <Footer />
-          </WishlistProvider>
-        </CartProvider>
+        <ConsentProvider>
+          <CartProvider>
+            <WishlistProvider>
+              <Header />
+              <main id="main-content" className="flex-1">{children}</main>
+              <Footer />
+              <CookieConsentBanner />
+              <CookiePreferencesModal />
+            </WishlistProvider>
+          </CartProvider>
+        </ConsentProvider>
       </body>
     </html>
   );
